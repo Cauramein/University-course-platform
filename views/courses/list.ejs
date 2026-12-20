@@ -1,0 +1,56 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <div class="row" style="border:0;padding-top:0">
+    <h2 style="margin:0">Courses</h2>
+    <a class="button" href="/courses/new">+ New Course</a>
+  </div>
+
+  <% if (msg === 'deleted') { %>
+    <p class="badge">Course deleted.</p>
+  <% } %>
+
+  <form method="get" action="/courses" style="padding:18px 0;display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:10px;align-items:end">
+    <label style="margin:0">Search
+      <input type="text" name="q" value="<%= filters.q %>" placeholder="Code or title">
+    </label>
+    <label style="margin:0">Language
+      <select name="language">
+        <option value="">All</option>
+        <% allowedLanguages.forEach(lang => { %>
+          <option value="<%= lang %>" <%= filters.language === lang ? 'selected' : '' %>><%= lang.toUpperCase() %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label style="margin:0">Sort by
+      <select name="sort">
+        <% allowedSorts.forEach(field => { %>
+          <option value="<%= field %>" <%= filters.sort === field ? 'selected' : '' %>><%= field %></option>
+        <% }) %>
+      </select>
+    </label>
+    <label style="margin:0">Order
+      <select name="order">
+        <option value="asc" <%= filters.order === 'asc' ? 'selected' : '' %>>Ascending</option>
+        <option value="desc" <%= filters.order === 'desc' ? 'selected' : '' %>>Descending</option>
+      </select>
+    </label>
+    <button type="submit" style="margin:0;width:auto;padding:11px 18px">Apply</button>
+  </form>
+
+  <% if (courses.length === 0) { %>
+    <p>No courses match your filters.</p>
+  <% } else { %>
+    <% courses.forEach(course => { %>
+      <div class="row">
+        <div>
+          <a href="/courses/<%= course.id %>"><strong><%= course.code %></strong> — <%= course.title %></a>
+          <div style="font-size:14px;color:#586980">
+            <%= course.credits %> cr · Trimester <%= course.trimester %> · Capacity <%= course.capacity %>
+          </div>
+        </div>
+        <span class="badge"><%= course.language.toUpperCase() %></span>
+      </div>
+    <% }) %>
+  <% } %>
+</section>
+<%- include('../partials/footer') %>

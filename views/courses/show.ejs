@@ -1,0 +1,24 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <% if (msg === 'created') { %>
+    <p class="badge">Course created.</p>
+  <% } else if (msg === 'updated') { %>
+    <p class="badge">Course updated.</p>
+  <% } %>
+
+  <h2><%= course.code %> — <%= course.title %></h2>
+  <div class="row"><strong>Credits</strong><span><%= course.credits %></span></div>
+  <div class="row"><strong>Trimester</strong><span><%= course.trimester %></span></div>
+  <div class="row"><strong>Language</strong><span class="badge"><%= course.language.toUpperCase() %></span></div>
+  <div class="row"><strong>Capacity</strong><span><%= course.capacity %> students</span></div>
+  <div class="row"><strong>Updated</strong><span><%= course.updatedAt %></span></div>
+
+  <div class="actions">
+    <a class="button" href="/courses/<%= course.id %>/edit">Edit</a>
+    <form method="post" action="/courses/<%= course.id %>/delete" style="padding:0;background:none" onsubmit="return confirm('Delete this course?')">
+      <button type="submit" style="margin:0;background:#ad2339">Delete</button>
+    </form>
+    <a href="/courses">Back to list</a>
+  </div>
+</section>
+<%- include('../partials/footer') %>
