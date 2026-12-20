@@ -2,10 +2,11 @@
 
 - **Tools used:** Gemini
 - **What AI helped with:**
+  - Structuring the A2 Express 5 MVC layers (`routes/`, `controllers/`, `services/`, `models/`, `middlewares/`, `views/`).
   - Reviewing and improving the structure, clarity, and readability of `README.md`.
-  - Double-checking edge cases in validation rules, HTTP status codes, and submission requirements.
-  - Helping organize the test cases and Postman verification checklist.
+  - Double-checking validation rules, HTTP status codes, and the Git workflow checklist.
+  - Debugging missing file paths and EJS view lookup errors.
 - **What I did myself:**
-  - Built the Node.js server, AITU GPA calculation logic, validation, async JSON storage, HTML views, and unit tests.
-  - Edited and finalized the documentation, ran `npm test`, and verified all endpoints in the browser and Postman.
-  - Captured the screenshots and managed the Git workflow (`a1` branch, pull request, and `a1-final` tag).
+  - Set up the project, installed Express 5 and EJS, and integrated the A1 GPA calculator.
+  - Tested all CRUD routes, filters, sorting, the `409` duplicate course code rule, `404` handling, and XSS escaping in the browser.
+  - Captured the A2 screenshots and managed the Git commits, `a2` branch, pull request, and `a2-final` tag.
