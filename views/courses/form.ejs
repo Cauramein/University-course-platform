@@ -1,0 +1,45 @@
+<%- include('../partials/header') %>
+<section class="card">
+  <h2><%= mode === 'edit' ? 'Edit Course' : 'New Course' %></h2>
+  <form method="post" action="<%= action %>" style="padding:0">
+    <label>Course code
+      <input name="code" type="text" required minlength="4" maxlength="12" value="<%= course.code %>" aria-invalid="<%= Boolean(errors.code) %>">
+      <% if (errors.code) { %><span class="error"><%= errors.code %></span><% } %>
+    </label>
+
+    <label>Title
+      <input name="title" type="text" required minlength="3" maxlength="120" value="<%= course.title %>" aria-invalid="<%= Boolean(errors.title) %>">
+      <% if (errors.title) { %><span class="error"><%= errors.title %></span><% } %>
+    </label>
+
+    <label>Credits (1–10)
+      <input name="credits" type="number" required min="1" max="10" step="1" value="<%= course.credits %>" aria-invalid="<%= Boolean(errors.credits) %>">
+      <% if (errors.credits) { %><span class="error"><%= errors.credits %></span><% } %>
+    </label>
+
+    <label>Trimester (1–12)
+      <input name="trimester" type="number" required min="1" max="12" step="1" value="<%= course.trimester %>" aria-invalid="<%= Boolean(errors.trimester) %>">
+      <% if (errors.trimester) { %><span class="error"><%= errors.trimester %></span><% } %>
+    </label>
+
+    <label>Language
+      <select name="language" required aria-invalid="<%= Boolean(errors.language) %>">
+        <option value="en" <%= course.language === 'en' ? 'selected' : '' %>>EN</option>
+        <option value="ru" <%= course.language === 'ru' ? 'selected' : '' %>>RU</option>
+        <option value="kz" <%= course.language === 'kz' ? 'selected' : '' %>>KZ</option>
+      </select>
+      <% if (errors.language) { %><span class="error"><%= errors.language %></span><% } %>
+    </label>
+
+    <label>Capacity (1–500)
+      <input name="capacity" type="number" required min="1" max="500" step="1" value="<%= course.capacity %>" aria-invalid="<%= Boolean(errors.capacity) %>">
+      <% if (errors.capacity) { %><span class="error"><%= errors.capacity %></span><% } %>
+    </label>
+
+    <div class="actions">
+      <button type="submit" style="margin:0;width:auto"><%= mode === 'edit' ? 'Save changes' : 'Create course' %></button>
+      <a href="<%= mode === 'edit' ? '/courses/' + course.id : '/courses' %>">Cancel</a>
+    </div>
+  </form>
+</section>
+<%- include('../partials/footer') %>

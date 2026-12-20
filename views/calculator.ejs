@@ -1,0 +1,78 @@
+<%- include('partials/header') %>
+<section class="panel">
+  <aside>
+    <small>Course assessment</small>
+    <h1>AITU GPA calculator</h1>
+    <p>Enter credits and percentages to get a letter grade for each course and your weighted GPA.</p>
+  </aside>
+  <form action="/calculator" method="post">
+    <h2>Your courses</h2>
+    <div id="courses">
+      <% raw.courses.forEach((course, i) => { %>
+        <div class="course">
+          <b><%= i + 1 %></b>
+          <label>Credits
+            <input name="credits" type="number" min="1" max="1000000000" step="1" required
+              value="<%= course.credits %>" aria-invalid="<%= Boolean(errors['credits' + i]) %>">
+            <% if (errors['credits' + i]) { %><span class="error"><%= errors['credits' + i] %></span><% } %>
+          </label>
+          <label>Score (%)
+            <input name="percentage" type="number" min="0" max="100" step="1" required
+              value="<%= course.percentage %>" aria-invalid="<%= Boolean(errors['percentage' + i]) %>">
+            <% if (errors['percentage' + i]) { %><span class="error"><%= errors['percentage' + i] %></span><% } %>
+          </label>
+          <button type="button" class="remove" aria-label="Remove course">×</button>
+        </div>
+      <% }) %>
+    </div>
+    <button type="button" id="add">+ Add course</button>
+    <button type="submit">Calculate GPA</button>
+  </form>
+</section>
+
+<% if (result) { %>
+  <section class="card" style="margin-top:24px">
+    <h2>Credit-weighted GPA</h2>
+    <strong class="score"><%= result.gpa.toFixed(2) %> / 4.00</strong>
+    <p><%= result.totalCredits %> credits · AITU scale</p>
+    <% raw.courses.forEach((c, i) => { const g = result.grades[i]; %>
+      <div class="row">
+        <b>Course <%= i + 1 %></b>
+        <span><%= c.credits %> cr · <%= c.percentage %>%</span>
+        <div>
+          <span class="badge <%= g.letter.startsWith('F') ? 'low' : g.letter.startsWith('D') ? 'mid' : '' %>"><%= g.letter %></span>
+          &nbsp; <%= g.points.toFixed(2) %> pts
+        </div>
+      </div>
+    <% }) %>
+  </section>
+<% } %>
+
+<script>
+  const courses = document.querySelector('#courses')
+  function updateRows() {
+    Array.from(courses.children).forEach((row, i) => {
+      row.querySelector('b').textContent = i + 1
+      row.querySelector('.remove').disabled = courses.children.length === 1
+    })
+  }
+  document.querySelector('#add').onclick = () => {
+    const row = courses.firstElementChild.cloneNode(true)
+    row.querySelectorAll('.error').forEach(e => e.remove())
+    row.querySelectorAll('input').forEach(input => {
+      input.value = ''
+      input.setAttribute('aria-invalid', 'false')
+    })
+    courses.append(row)
+    updateRows()
+    row.querySelector('input').focus()
+  }
+  courses.onclick = event => {
+    if (event.target.matches('.remove') && courses.children.length > 1) {
+      event.target.closest('.course').remove()
+      updateRows()
+    }
+  }
+  updateRows()
+</script>
+<%- include('partials/footer') %>
